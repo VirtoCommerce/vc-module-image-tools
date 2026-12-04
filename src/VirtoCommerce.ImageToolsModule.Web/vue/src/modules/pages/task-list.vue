@@ -152,17 +152,19 @@ async function runTasks(tasks: ThumbnailTask[]) {
   }
 }
 
+// an open task with unsaved changes is asked about first; kept open, nothing is deleted
 async function deleteTasks(tasks: ThumbnailTask[]) {
-  if (!(await showConfirmation(t("THUMBNAILS.ALERTS.DELETE_TASKS", { count: tasks.length })))) return;
-  await closeChildren();
-  try {
-    const client = await getApiClient();
-    await client.deleteThumbnailTask(tasks.map((x) => x.id!));
-    selection.value = [];
-  } catch (e) {
-    showError(errorText(e));
-  }
-  await load();
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("THUMBNAILS.ALERTS.DELETE_TASKS", { count: tasks.length })))) return;
+    try {
+      const client = await getApiClient();
+      await client.deleteThumbnailTask(tasks.map((x) => x.id!));
+      selection.value = [];
+    } catch (e) {
+      showError(errorText(e));
+    }
+    await load();
+  });
 }
 
 const rowActions = (task: ThumbnailTask): TableAction[] => [
