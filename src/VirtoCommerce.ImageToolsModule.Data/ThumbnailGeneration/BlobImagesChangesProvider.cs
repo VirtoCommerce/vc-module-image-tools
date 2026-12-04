@@ -178,12 +178,7 @@ namespace VirtoCommerce.ImageToolsModule.Data.ThumbnailGeneration
         //get all options to create a map of all potential file names
         protected virtual async Task<ICollection<ThumbnailOption>> GetOptionsCollection()
         {
-            var options = await _thumbnailOptionSearchService.SearchNoCloneAsync(new ThumbnailOptionSearchCriteria
-            {
-                Take = int.MaxValue
-            });
-
-            return options.Results.ToList();
+            return await _thumbnailOptionSearchService.SearchAllNoCloneAsync(new ThumbnailOptionSearchCriteria());
         }
 
         /// <summary>
