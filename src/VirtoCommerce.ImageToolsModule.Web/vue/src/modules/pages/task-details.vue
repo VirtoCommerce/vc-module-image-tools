@@ -122,9 +122,8 @@ async function remove() {
   try {
     const client = await getApiClient();
     await client.deleteThumbnailTask([item.value.id!]);
-    form.setBaseline();
     await callParent("reload");
-    await closeSelf();
+    await closeSelf({ force: true });
   } catch (e) {
     showError(errorText(e));
   }
